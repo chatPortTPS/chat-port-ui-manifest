@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chat-port-ui
+  labels:
+    app: chat-port-ui
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: chat-port-ui
+  template:
+    metadata:
+      labels:
+        app: chat-port-ui
+    spec:
+      containers:
+        - name: chat-port-ui
+          image: chat-port-ui
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3000
